@@ -2,80 +2,80 @@ package com.inventory.BookInventoryManagement.service.impl;
 
 import com.inventory.BookInventoryManagement.entity.Book;
 import com.inventory.BookInventoryManagement.repository.BookRepository;
+import com.inventory.BookInventoryManagement.service.BookService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
-public class BookServiceImpl {
+public class BookServiceImpl implements BookService {
 
     @Autowired
     private BookRepository bookRepository;
 
-    // Add new book
+    @Override
+    public List<Book> getBooks() {
+        return bookRepository.findAll();
+    }
+
+    @Override
     public Book addBook(Book book) {
         return bookRepository.save(book);
     }
 
-    // Get all books
-    public List<Book> getAllBooks() {
-        return bookRepository.findAll();
+    @Override
+    public Book getBookByIsbn(String isbn) {
+        return bookRepository.findById(isbn).orElse(null);
     }
 
-    // Get book by ISBN
-    public Optional<Book> getBookByIsbn(String isbn) {
-        return bookRepository.findById(isbn);
-    }
-
-    // Get books by title
+    @Override
     public List<Book> getBooksByTitle(String title) {
         return bookRepository.findByTitle(title);
     }
 
-    // Get books by category
+    @Override
     public List<Book> getBooksByCategory(Integer category) {
         return bookRepository.findByCategory(category);
     }
 
-    // Get books by publisher
-    public List<Book> getBooksByPublisher(Integer publisherId) {
+    @Override
+    public List<Book> getBooksByPublisherId(Integer publisherId) {
         return bookRepository.findByPublisherId(publisherId);
     }
 
-    // Update title
-    public Book updateTitle(String isbn, String newTitle) {
+    @Override
+    public Book updateBookTitle(String isbn, String title) {
         Book book = bookRepository.findById(isbn).orElseThrow();
-        book.setTitle(newTitle);
+        book.setTitle(title);
         return bookRepository.save(book);
     }
 
-    // Update description
-    public Book updateDescription(String isbn, String newDescription) {
+    @Override
+    public Book updateBookDescription(String isbn, String description) {
         Book book = bookRepository.findById(isbn).orElseThrow();
-        book.setDescription(newDescription);
+        book.setDescription(description);
         return bookRepository.save(book);
     }
 
-    // Update category
-    public Book updateCategory(String isbn, Integer newCategory) {
+    @Override
+    public Book updateBookCategory(String isbn, Integer category) {
         Book book = bookRepository.findById(isbn).orElseThrow();
-        book.setCategory(newCategory);
+        book.setCategory(category);
         return bookRepository.save(book);
     }
 
-    // Update edition
-    public Book updateEdition(String isbn, String newEdition) {
+    @Override
+    public Book updateBookEdition(String isbn, String edition) {
         Book book = bookRepository.findById(isbn).orElseThrow();
-        book.setEdition(newEdition);
+        book.setEdition(edition);
         return bookRepository.save(book);
     }
 
-    // Update publisher
-    public Book updatePublisher(String isbn, Integer newPublisherId) {
+    @Override
+    public Book updateBookPublisher(String isbn, Integer publisherId) {
         Book book = bookRepository.findById(isbn).orElseThrow();
-        book.setPublisherId(newPublisherId);
+        book.setPublisherId(publisherId);
         return bookRepository.save(book);
     }
 }

@@ -1,7 +1,7 @@
 package com.inventory.BookInventoryManagement.service;
 
-import java.util.List;
 import com.inventory.BookInventoryManagement.entity.Book;
+import java.util.List;
 
 public interface BookService {
     List<Book> getBooks();
