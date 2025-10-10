@@ -1,58 +1,50 @@
 package com.inventory.BookInventoryManagement.entity;
 
-import jakarta.persistence.*;
-import java.time.LocalDateTime;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "purchaselog")
+@Table(name="purchaseLog")
 public class PurchaseLog {
+	@Id
+	@Column(name="userId")
+	private Integer userId;
+	
+	@Column(name="inventoryId")
+	private Integer inventoryId;
 
-    @Id
-    @Column(name = "ID")
-    private Long id;
+	public PurchaseLog() {
+		super();
+	}
 
-    @Column(name = "UserID", nullable = false)
-    private Long userId;
+	public PurchaseLog(Integer userId, Integer inventoryId) {
+		super();
+		this.userId = userId;
+		this.inventoryId = inventoryId;
+	}
 
-    @Column(name = "ISBN", nullable = false, length = 13)
-    private String isbn;
+	public Integer getUserId() {
+		return userId;
+	}
 
-    @Column(name = "Quantity", nullable = false)
-    private Integer quantity;
+	public void setUserId(Integer userId) {
+		this.userId = userId;
+	}
 
-    @Column(name = "PurchaseDate", nullable = false)
-    private LocalDateTime purchaseDate;
+	public Integer getInventoryId() {
+		return inventoryId;
+	}
 
-    @Column(name = "InventoryID")
-    private Long inventoryId;
+	public void setInventoryId(Integer inventoryId) {
+		this.inventoryId = inventoryId;
+	}
 
-    public PurchaseLog() {}
-
-    public PurchaseLog(Long id, Long userId, String isbn, Integer quantity, LocalDateTime purchaseDate, Long inventoryId) {
-        this.id = id;
-        this.userId = userId;
-        this.isbn = isbn;
-        this.quantity = quantity;
-        this.purchaseDate = purchaseDate;
-        this.inventoryId = inventoryId;
-    }
-
-    // Getters and Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public Long getUserId() { return userId; }
-    public void setUserId(Long userId) { this.userId = userId; }
-
-    public String getIsbn() { return isbn; }
-    public void setIsbn(String isbn) { this.isbn = isbn; }
-
-    public Integer getQuantity() { return quantity; }
-    public void setQuantity(Integer quantity) { this.quantity = quantity; }
-
-    public LocalDateTime getPurchaseDate() { return purchaseDate; }
-    public void setPurchaseDate(LocalDateTime purchaseDate) { this.purchaseDate = purchaseDate; }
-
-    public Long getInventoryId() { return inventoryId; }
-    public void setInventoryId(Long inventoryId) { this.inventoryId = inventoryId; }
+	@Override
+	public String toString() {
+		return "PurchaseLog [userId=" + userId + ", inventoryId=" + inventoryId + "]";
+	}
+	
+	
 }

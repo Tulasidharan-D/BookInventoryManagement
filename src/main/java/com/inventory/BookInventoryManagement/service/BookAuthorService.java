@@ -1,12 +1,11 @@
 package com.inventory.BookInventoryManagement.service;
 
-import com.inventory.BookInventoryManagement.entity.BookAuthor;
-
 import java.util.List;
 
+import com.inventory.BookInventoryManagement.entity.BookAuthor;
+
 public interface BookAuthorService {
-    BookAuthor addAuthor(BookAuthor author);
-    List<BookAuthor> getAuthorsByIsbn(String isbn);
-    List<BookAuthor> getAllAuthors();
-    void deleteAuthor(Long id);
+	public void assignAuthorToBook(String isbn, Long authorId, String primaryAuthorFlag);
+	public void removeAuthorFromBook(String isbn, Long authorId);
+	List<BookAuthor> getAllBookAuthor();
 }

@@ -1,56 +1,37 @@
 package com.inventory.BookInventoryManagement.controller;
 
-import com.inventory.BookInventoryManagement.entity.Permrole;
-import com.inventory.BookInventoryManagement.service.PermroleService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
+import com.inventory.BookInventoryManagement.entity.PermRole;
+import com.inventory.BookInventoryManagement.service.PermRoleService;
 
 @RestController
 @RequestMapping("/api/permrole")
 public class PermRoleController {
-
-    @Autowired
-    private PermroleService permroleService;
-
-    // GET all permroles
-    @GetMapping("/all")
-    public ResponseEntity<List<Permrole>> getAllPermroles() {
-        return ResponseEntity.ok(permroleService.getAllPermroles());
-    }
-
-    // GET permrole by ID
-    @GetMapping("/{id}")
-    public ResponseEntity<?> getPermroleById(@PathVariable Long id) {
-        Permrole role = permroleService.getPermroleById(id);
-        if (role != null) {
-            return ResponseEntity.ok(role);
-        } else {
-            return ResponseEntity.status(404).body("Permrole not found");
-        }
-    }
-
-    // POST add new permrole
-    @PostMapping("/add")
-    public ResponseEntity<?> addPermrole(@RequestBody Permrole permrole) {
-        String result = permroleService.addPermrole(permrole);
-        if ("POSTSUCCESS".equals(result)) {
-            return ResponseEntity.ok("Permrole added successfully");
-        } else {
-            return ResponseEntity.badRequest().body("Permrole already exists");
-        }
-    }
-
-    // PUT update permrole by ID
-    @PutMapping("/{id}")
-    public ResponseEntity<?> updatePermrole(@PathVariable Long id, @RequestBody Permrole updatedPermrole) {
-        Permrole role = permroleService.updatePermrole(id, updatedPermrole);
-        if (role != null) {
-            return ResponseEntity.ok("Permrole updated successfully");
-        } else {
-            return ResponseEntity.status(404).body("Permrole not found");
-        }
-    }
+	
+	@Autowired
+	private PermRoleService permRoleService;
+	
+	@GetMapping("/{roleNumber}")
+	public ResponseEntity<PermRole> getPermRoleByRole(@PathVariable Integer roleNumber){
+		return ResponseEntity.ok(permRoleService.getPermRoleById(roleNumber));
+	}
+	
+	@PostMapping("/post")
+	public ResponseEntity<PermRole> addPermRole(@RequestBody PermRole permRole){
+		return ResponseEntity.ok(permRoleService.addPermRole(permRole));
+	}
+	
+	@PutMapping("/update/permrole/{roleNumber}")
+	public ResponseEntity<PermRole> updatePermRoleByRoleNumber(@PathVariable Integer roleNumber, @RequestBody String permRole){
+		return ResponseEntity.ok(permRoleService.updatePermRoleById(roleNumber, permRole));
+	}
 }

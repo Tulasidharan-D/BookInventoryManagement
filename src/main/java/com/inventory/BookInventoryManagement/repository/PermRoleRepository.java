@@ -1,11 +1,11 @@
 package com.inventory.BookInventoryManagement.repository;
 
-import com.inventory.BookInventoryManagement.entity.Permrole;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.Optional;
+import com.inventory.BookInventoryManagement.entity.PermRole;
 
-public interface PermroleRepository extends JpaRepository<Permrole, Long> {
-    Optional<Permrole> findByRoleName(String roleName);
-    Optional<Permrole> findById(Long id);
+public interface PermRoleRepository extends JpaRepository<PermRole, Integer>{
+
+	PermRole getByRoleNumber(Integer roleNumber);
+
 }

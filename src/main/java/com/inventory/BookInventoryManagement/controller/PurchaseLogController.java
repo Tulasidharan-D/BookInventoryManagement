@@ -1,47 +1,37 @@
 package com.inventory.BookInventoryManagement.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.inventory.BookInventoryManagement.entity.PurchaseLog;
 import com.inventory.BookInventoryManagement.service.PurchaseLogService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/purchaselog")
 public class PurchaseLogController {
-
-    @Autowired
-    private PurchaseLogService purchaseLogService;
-
-    @PostMapping("/add")
-    public PurchaseLog addPurchase(@RequestBody PurchaseLog log) {
-        return purchaseLogService.addPurchase(log);
-    }
-
-    @GetMapping("/all")
-    public List<PurchaseLog> getAllPurchases() {
-        return purchaseLogService.getAllPurchases();
-    }
-
-    @GetMapping("/user/{userId}")
-    public List<PurchaseLog> getPurchasesByUserId(@PathVariable Long userId) {
-        return purchaseLogService.getPurchasesByUserId(userId);
-    }
-
-    @GetMapping("/isbn/{isbn}")
-    public List<PurchaseLog> getPurchasesByIsbn(@PathVariable String isbn) {
-        return purchaseLogService.getPurchasesByIsbn(isbn);
-    }
-
-    @DeleteMapping("/delete/{id}")
-    public String deletePurchase(@PathVariable Long id) {
-        purchaseLogService.deletePurchase(id);
-        return "Purchase with ID " + id + " deleted.";
-    }
-
-    @PutMapping("/update/inventoryid/{userId}")
-    public PurchaseLog updateInventoryId(@PathVariable Long userId, @RequestBody Long newInventoryId) {
-        return purchaseLogService.updateInventoryIdByUserId(userId, newInventoryId);
-    }
+	
+	@Autowired
+	private PurchaseLogService purchaseLogService;
+	
+	@GetMapping("{userId}")
+	public ResponseEntity<PurchaseLog> getLogByUserId(@PathVariable Integer userId){
+		return ResponseEntity.ok(purchaseLogService.getLogByUserId(userId));
+	}
+	
+	@PostMapping("/post")
+	public ResponseEntity<PurchaseLog> addLog(@RequestBody PurchaseLog purchaseLog){
+		return ResponseEntity.ok(purchaseLogService.addLog(purchaseLog));
+	}
+	
+	@PutMapping("/update/inventoryid/{userId}")
+	public ResponseEntity<PurchaseLog> updateInventoryId(@PathVariable Integer userId, @RequestBody Integer inventoryId){
+		return ResponseEntity.ok(purchaseLogService.updateInventoryIdByUserId(userId, inventoryId));
+	}
 }

@@ -1,74 +1,43 @@
 package com.inventory.BookInventoryManagement.controller;
 
-import com.inventory.BookInventoryManagement.entity.Reviewer;
-import com.inventory.BookInventoryManagement.repository.ReviewerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.*;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.util.*;
+import com.inventory.BookInventoryManagement.entity.Reviewer;
+import com.inventory.BookInventoryManagement.service.ReviewerService;
 
 @RestController
 @RequestMapping("/api/reviewer")
 public class ReviewerController {
-
-    @Autowired
-    private ReviewerRepository reviewerRepository;
-
-    // POST: Add new reviewer
-    @PostMapping("/post")
-    public ResponseEntity<Map<String, String>> addReviewer(@RequestBody Reviewer reviewer) {
-        try {
-            boolean exists = reviewerRepository.existsByName(reviewer.getName());
-
-            if (exists) {
-                return ResponseEntity.status(HttpStatus.CONFLICT)
-                        .body(Map.of("code", "ADDFAILS", "message", "Reviewer already exists"));
-            }
-
-            reviewerRepository.save(reviewer);
-            return ResponseEntity.ok(Map.of("code", "POSTSUCCESS", "message", "Reviewer added successfully"));
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("code", "SERVERERROR", "message", "An error occurred: " + e.getMessage()));
-        }
-    }
-
-    // GET: Get reviewer by ID
-    @GetMapping("/employedby/{reviewerId}")
-    public ResponseEntity<Reviewer> getReviewerById(@PathVariable Integer reviewerId) {
-        Optional<Reviewer> reviewer = reviewerRepository.findById(reviewerId);
-        return reviewer.map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).build());
-    }
-
-    // PUT: Update name by reviewer ID
-    @PutMapping("/name/{reviewerId}")
-    public ResponseEntity<Reviewer> updateReviewerName(@PathVariable Integer reviewerId,
-                                                       @RequestBody Map<String, String> body) {
-        Optional<Reviewer> optionalReviewer = reviewerRepository.findById(reviewerId);
-        if (optionalReviewer.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
-
-        Reviewer reviewer = optionalReviewer.get();
-        reviewer.setName(body.get("name"));
-        reviewerRepository.save(reviewer);
-        return ResponseEntity.ok(reviewer);
-    }
-
-    // PUT: Update employedBy by reviewer ID
-    @PutMapping("/{reviewerId}")
-    public ResponseEntity<Reviewer> updateEmployedBy(@PathVariable Integer reviewerId,
-                                                     @RequestBody Map<String, String> body) {
-        Optional<Reviewer> optionalReviewer = reviewerRepository.findById(reviewerId);
-        if (optionalReviewer.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
-
-        Reviewer reviewer = optionalReviewer.get();
-        reviewer.setEmployedBy(body.get("employedBy"));
-        reviewerRepository.save(reviewer);
-        return ResponseEntity.ok(reviewer);
-    }
+	
+	@Autowired
+	private ReviewerService reviewerService;
+	
+	
+	@GetMapping("/{reviewerId}")
+	public ResponseEntity<Reviewer> getReviewerById(@PathVariable Integer reviewerId){
+		return ResponseEntity.ok(reviewerService.getReviewerById(reviewerId));
+	}
+	
+	@PostMapping("/post")
+	public ResponseEntity<Reviewer> addReviewer(@RequestBody Reviewer reviewer){
+		return ResponseEntity.ok(reviewerService.addReviewer(reviewer));
+	}
+	
+	@PutMapping("/update/name/{reviewerId}")
+	public ResponseEntity<Reviewer> updateNameById(@PathVariable Integer reviewerId, @RequestBody String name){
+		return ResponseEntity.ok(reviewerService.updateReviewerNameById(reviewerId, name));
+	}
+	
+	@PutMapping("/update/employedBy/{reviewerId}")
+	public ResponseEntity<Reviewer> updateEmployementById(@PathVariable Integer reviewerId, @RequestBody String employedBy){
+		return ResponseEntity.ok(reviewerService.updateReviewerEmployementById(reviewerId, employedBy));
+	}
 }

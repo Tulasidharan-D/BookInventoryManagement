@@ -1,52 +1,36 @@
 package com.inventory.BookInventoryManagement.service.impl;
 
-import com.inventory.BookInventoryManagement.entity.PurchaseLog;
-import com.inventory.BookInventoryManagement.repository.PurchaseLogRepository;
-import com.inventory.BookInventoryManagement.service.PurchaseLogService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import com.inventory.BookInventoryManagement.entity.PurchaseLog;
+import com.inventory.BookInventoryManagement.repository.PurchaseLogRepository;
+import com.inventory.BookInventoryManagement.service.PurchaseLogService;
 
 @Service
-public class PurchaseLogServiceImpl implements PurchaseLogService {
+public class PurchaseLogServiceImpl implements PurchaseLogService{
+	
+	@Autowired
+	private PurchaseLogRepository purchaseLogRepository;
 
-    @Autowired
-    private PurchaseLogRepository purchaseLogRepository;
+	@Override
+	public PurchaseLog addLog(PurchaseLog purchaseLog) {
+		// TODO Auto-generated method stub
+		return purchaseLogRepository.save(purchaseLog);
+	}
 
-    @Override
-    public PurchaseLog addPurchase(PurchaseLog log) {
-        return purchaseLogRepository.save(log);
-    }
+	@Override
+	public PurchaseLog getLogByUserId(Integer userId) {
+		// TODO Auto-generated method stub
+		return purchaseLogRepository.getByUserId(userId);
+	}
 
-    @Override
-    public List<PurchaseLog> getAllPurchases() {
-        return purchaseLogRepository.findAll();
-    }
+	@Override
+	public PurchaseLog updateInventoryIdByUserId(Integer userId, Integer inventoryId) {
+		// TODO Auto-generated method stub
+		PurchaseLog purchaseLog = getLogByUserId(userId);
+		purchaseLog.setInventoryId(inventoryId);
+		return purchaseLogRepository.save(purchaseLog);
+	}
 
-    @Override
-    public List<PurchaseLog> getPurchasesByUserId(Long userId) {
-        return purchaseLogRepository.findByUserId(userId);
-    }
-
-    @Override
-    public List<PurchaseLog> getPurchasesByIsbn(String isbn) {
-        return purchaseLogRepository.findByIsbn(isbn);
-    }
-
-    @Override
-    public void deletePurchase(Long id) {
-        purchaseLogRepository.deleteById(id);
-    }
-
-    @Override
-    public PurchaseLog updateInventoryIdByUserId(Long userId, Long newInventoryId) {
-        PurchaseLog log = purchaseLogRepository.findByUserId(userId)
-            .stream()
-            .findFirst()
-            .orElseThrow(() -> new RuntimeException("Purchase log not found for userId: " + userId));
-
-        log.setInventoryId(newInventoryId);
-        return purchaseLogRepository.save(log);
-    }
 }

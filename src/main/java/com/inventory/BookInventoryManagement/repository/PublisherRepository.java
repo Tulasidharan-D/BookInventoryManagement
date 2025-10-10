@@ -1,5 +1,19 @@
 package com.inventory.BookInventoryManagement.repository;
 
-public class PublisherRepository {
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.inventory.BookInventoryManagement.entity.Publisher;
+
+public interface PublisherRepository extends JpaRepository<Publisher, Integer>{
+
+	Publisher getByPublisherId(Integer publisherId);
+
+	Publisher getByName(String name);
+
+	List<Publisher> getByCity(String city);
+
+	List<Publisher> getByStateCode(String stateCode);
 
 }
