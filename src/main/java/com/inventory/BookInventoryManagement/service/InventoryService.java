@@ -1,9 +1,20 @@
+
 package com.inventory.BookInventoryManagement.service;
+
+import java.util.List;
 
 import com.inventory.BookInventoryManagement.entity.Inventory;
 
 public interface InventoryService {
-	Inventory getInventoryById(Integer inventoryId);
+    Inventory save(Inventory inventory);
+    Inventory getByInventoryId(Long inventoryId);
+    List<Inventory> getAll();
+    Inventory updatePurchasedStatus(Long inventoryId, Boolean purchased);
+    void deleteById(Long inventoryId);
+    boolean saveInventoryIfNotExists(Inventory inventory);
+	Inventory getById(Long inventoryId);
+	Inventory getInventoryById(int i);
 	Inventory addInventory(Inventory inventory);
-	Inventory updatePurchasedById(Integer inventoryId, Integer purchased);
+	Inventory updatePurchasedStatus(Long inventoryId, Integer purchased);
+  
 }

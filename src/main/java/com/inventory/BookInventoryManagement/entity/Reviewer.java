@@ -1,65 +1,56 @@
 package com.inventory.BookInventoryManagement.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "reviewer")
 public class Reviewer {
-	
-	@Id
-	@Column(name = "reviewerId")
-	private Integer reviewerId;
 
-	@Column(name = "name", length = 20)
-	private String name;
-	
-	@Column(name = "employedBy", length = 30)
-	private String employedBy;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ReviewerID")
+    private Long reviewerId;
 
-	public Reviewer() {
-		super();
-	}
+    @Column(name = "Name", length = 20, nullable = false)
+    private String name;
 
-	public Reviewer(Integer reviewerId, String name, String employedBy) {
-		super();
-		this.reviewerId = reviewerId;
-		this.name = name;
-		this.employedBy = employedBy;
-	}
+    @Column(name = "EmployedBy", length = 30)
+    private String employedBy;
 
-	public Integer getReviewerId() {
-		return reviewerId;
-	}
+    public Reviewer() {}
 
-	public void setReviewerId(Integer reviewerId) {
-		this.reviewerId = reviewerId;
-	}
+    public Reviewer(Long reviewerId, String name, String employedBy) {
+        this.reviewerId = reviewerId;
+        this.name = name;
+        this.employedBy = employedBy;
+    }
 
-	public String getName() {
-		return name;
-	}
+    public Long getReviewerId() {
+        return reviewerId;
+    }
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    public void setReviewerId(Long reviewerId) {
+        this.reviewerId = reviewerId;
+    }
 
-	public String getEmployedBy() {
-		return employedBy;
-	}
+    public String getName() {
+        return name;
+    }
 
-	public void setEmployedBy(String employedBy) {
-		this.employedBy = employedBy;
-	}
+    public void setName(String name) {
+        this.name = name;
+    }
 
-	@Override
-	public String toString() {
-		return "Reviewer [reviewerId=" + reviewerId + ", name=" + name + ", employedBy=" + employedBy + "]";
-	}
+    public String getEmployedBy() {
+        return employedBy;
+    }
 
+    public void setEmployedBy(String employedBy) {
+        this.employedBy = employedBy;
+    }
 
-	
-	
+    @Override
+    public String toString() {
+        return "Reviewer [reviewerId=" + reviewerId + ", name=" + name + ", employedBy=" + employedBy + "]";
+    }
 }

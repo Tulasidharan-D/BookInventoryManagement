@@ -1,33 +1,33 @@
 package com.inventory.BookInventoryManagement.entity;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "book")
+
 public class Book {
 
-    @Id
-    @Column(name = "ISBN", length = 13)
-    private String isbn;
-
-    @Column(name = "Title", nullable = false, length = 70)
-    private String title;
-
-    @Column(name = "Description", length = 100)
-    private String description;
-
-    @Column(name = "Category")
-    private Integer category;
-
-    @Column(name = "Edition", length = 30)
-    private String edition;
-
-    @Column(name = "PublisherID", nullable = false)
-    private Integer publisherId;
-    
-
-	public Book() {
+    public Book() {
 		super();
+	}
+
+	@Override
+	public String toString() {
+		return "Book [isbn=" + isbn + ", title=" + title + ", description=" + description + ", category=" + category
+				+ ", edition=" + edition + ", publisherId=" + publisherId + "]";
+	}
+
+	public Book(String isbn, String title, String description, Integer category, String edition, Integer publisherId) {
+		super();
+		this.isbn = isbn;
+		this.title = title;
+		this.description = description;
+		this.category = category;
+		this.edition = edition;
+		this.publisherId = publisherId;
 	}
 
 	public String getIsbn() {
@@ -78,21 +78,22 @@ public class Book {
 		this.publisherId = publisherId;
 	}
 
-	public Book(String isbn, String title, String description, Integer category, String edition, Integer publisherId) {
-		super();
-		this.isbn = isbn;
-		this.title = title;
-		this.description = description;
-		this.category = category;
-		this.edition = edition;
-		this.publisherId = publisherId;
-	}
+	@Id
+    @Column(name = "ISBN", length = 13)
+    private String isbn;
 
-	@Override
-	public String toString() {
-		return "Book [isbn=" + isbn + ", title=" + title + ", description=" + description + ", category=" + category
-				+ ", edition=" + edition + ", publisherId=" + publisherId + "]";
-	}
-   
-    
+    @Column(name = "Title", length = 70, nullable = false)
+    private String title;
+
+    @Column(name = "Description", length = 100)
+    private String description;
+
+    @Column(name = "Category")
+    private Integer category;
+
+    @Column(name = "Edition", length = 30)
+    private String edition;
+
+    @Column(name = "PublisherID")
+    private Integer publisherId;
 }

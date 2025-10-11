@@ -1,11 +1,21 @@
 package com.inventory.BookInventoryManagement.service;
 
+import java.math.BigDecimal;
+import java.util.List;
+
 import com.inventory.BookInventoryManagement.entity.BookCondition;
 
 public interface BookConditionService {
-	BookCondition getBookByRank(Integer ranks);
+    BookCondition save(BookCondition bookCondition);
+    BookCondition getByRanks(Integer ranks);
+    List<BookCondition> getAll();
+    BookCondition updatePrice(Integer ranks, BigDecimal price);
+    BookCondition updateDescription(Integer ranks, String description);
+    BookCondition updateFullDescription(Integer ranks, String fullDescription);
+    boolean existsByRanks(Integer ranks);
+	BookCondition updateDescByRank(int i, String string);
 	BookCondition addBookCondition(BookCondition bookCondition);
-	BookCondition updateFullDescByRank(Integer ranks, String fullDesc);
-	BookCondition updateDescByRank(Integer ranks, String Desc);
-	BookCondition updatePriceByRank(Integer rankss, Double price);
+	BookCondition getBookByRank(int i);
+	BookCondition updatePrice(Integer ranks, Double price);
 }
+  

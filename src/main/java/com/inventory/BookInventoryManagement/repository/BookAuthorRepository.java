@@ -1,14 +1,12 @@
 package com.inventory.BookInventoryManagement.repository;
 
-import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import com.inventory.BookInventoryManagement.entity.BookAuthor;
-import com.inventory.BookInventoryManagement.entity.BookAuthorId;
 
-public interface BookAuthorRepository extends JpaRepository<BookAuthor, BookAuthorId> {
-
-	List<BookAuthor> findByIdAuthorId(Long authorId);
-
+@Repository
+public interface BookAuthorRepository extends JpaRepository<BookAuthor, Long> {
+    // Add custom query methods if needed
 }

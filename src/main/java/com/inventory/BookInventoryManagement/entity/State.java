@@ -1,50 +1,55 @@
 package com.inventory.BookInventoryManagement.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "state")
 public class State {
-	@Id
-	@Column(name = "stateCode", length = 2)
-	private String stateCode;
-	
-	@Column(name = "stateName", length = 50)
-	private String stateName;
 
-	public State() {
-		super();
-	}
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	public State(String stateCode, String stateName) {
-		super();
-		this.stateCode = stateCode;
-		this.stateName = stateName;
-	}
+    @Column(length = 2, nullable = false, unique = true)
+    private String stateCode;
 
-	public String getStateCode() {
-		return stateCode;
-	}
+    @Column(length = 50, nullable = false, unique = true)
+    private String stateName;
 
-	public void setStateCode(String stateCode) {
-		this.stateCode = stateCode;
-	}
+    public State() {}
 
-	public String getStateName() {
-		return stateName;
-	}
+    public State(Long id, String stateCode, String stateName) {
+        this.id = id;
+        this.stateCode = stateCode;
+        this.stateName = stateName;
+    }
 
-	public void setStateName(String stateName) {
-		this.stateName = stateName;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	@Override
-	public String toString() {
-		return "State [stateCode=" + stateCode + ", stateName=" + stateName + "]";
-	}
-	
-	
+    public String getStateCode() {
+        return stateCode;
+    }
+
+    public String getStateName() {
+        return stateName;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setStateCode(String stateCode) {
+        this.stateCode = stateCode;
+    }
+
+    public void setStateName(String stateName) {
+        this.stateName = stateName;
+    }
+
+    @Override
+    public String toString() {
+        return "State [id=" + id + ", stateCode=" + stateCode + ", stateName=" + stateName + "]";
+    }
 }

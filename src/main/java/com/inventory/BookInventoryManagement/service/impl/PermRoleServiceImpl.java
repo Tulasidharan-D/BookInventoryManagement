@@ -1,36 +1,52 @@
 package com.inventory.BookInventoryManagement.service.impl;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.inventory.BookInventoryManagement.entity.PermRole;
-import com.inventory.BookInventoryManagement.repository.PermRoleRepository;
-import com.inventory.BookInventoryManagement.service.PermRoleService;
+import com.inventory.BookInventoryManagement.entity.Permrole;
+import com.inventory.BookInventoryManagement.repository.PermroleRepository;
+import com.inventory.BookInventoryManagement.service.PermroleService;
 
 @Service
-public class PermRoleServiceImpl implements PermRoleService{
-	
-	@Autowired
-	private PermRoleRepository permRoleRepository;
+public class PermroleServiceImpl implements PermroleService {
 
-	@Override
-	public PermRole addPermRole(PermRole permRole) {
-		// TODO Auto-generated method stub
-		return permRoleRepository.save(permRole);
-	}
+    @Autowired
+    private PermroleRepository permroleRepository;
 
-	@Override
-	public PermRole getPermRoleById(Integer roleNumber) {
-		// TODO Auto-generated method stub
-		return permRoleRepository.getByRoleNumber(roleNumber);
-	}
+    @Override
+    public List<Permrole> getAllPermroles() {
+        return permroleRepository.findAll();
+    }
 
-	@Override
-	public PermRole updatePermRoleById(Integer roleNumber, String permRole) {
-		// TODO Auto-generated method stub
-		PermRole pr = getPermRoleById(roleNumber);
-		pr.setPermRole(permRole);
-		return permRoleRepository.save(pr);
-	}
+    @Override
+    public Permrole getPermroleById(Long id) {
+        return permroleRepository.findById(id).orElse(null);
+    }
 
+    @Override
+    public Permrole addPermrole(Permrole permrole) {
+        Permrole existing = permroleRepository.findByRoleName(permrole.getRoleName());
+        if (existing != null) {
+            return null;
+        }
+        return permroleRepository.save(permrole);
+    }
+
+    @Override
+    public Permrole updatePermrole(Long id, Permrole updatedPermrole) {
+        Permrole existing = permroleRepository.findById(id).orElse(null);
+        if (existing != null) {
+            existing.setRoleName(updatedPermrole.getRoleName());
+            existing.setDescription(updatedPermrole.getDescription());
+            return permroleRepository.save(existing);
+        }
+        return null;
+    }
+
+    @Override
+    public Permrole getPermroleByRoleName(String roleName) {
+        return permroleRepository.findByRoleName(roleName);
+    }
 }

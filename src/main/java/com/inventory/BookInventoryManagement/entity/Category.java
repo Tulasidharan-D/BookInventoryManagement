@@ -1,49 +1,44 @@
 package com.inventory.BookInventoryManagement.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
-@Table(name="category")
+@Table(name = "category")
 public class Category {
-	@Id
-	@Column(name="catId")
-	private Integer catId;
-	
-	@Column(name="catDescription", length=24)
-	private String catDescription;
 
-	public Category() {
-		super();
-	}
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "CatID")
+    private Integer catId;
 
-	public Category(Integer catId, String catDescription) {
-		super();
-		this.catId = catId;
-		this.catDescription = catDescription;
-	}
+    @Column(name = "CatDescription", length = 24)
+    private String catDescription;
 
-	public Integer getCatId() {
-		return catId;
-	}
+    public Category() {}
 
-	public void setCatId(Integer catId) {
-		this.catId = catId;
-	}
+    public Category(Integer catId, String catDescription) {
+        this.catId = catId;
+        this.catDescription = catDescription;
+    }
 
-	public String getCatDescription() {
-		return catDescription;
-	}
+    public Integer getCatId() {
+        return catId;
+    }
 
-	public void setCatDescription(String catDescription) {
-		this.catDescription = catDescription;
-	}
+    public void setCatId(Integer catId) {
+        this.catId = catId;
+    }
 
-	@Override
-	public String toString() {
-		return "Category [catId=" + catId + ", catDescription=" + catDescription + "]";
-	}
-	
+    public String getCatDescription() {
+        return catDescription;
+    }
+
+    public void setCatDescription(String catDescription) {
+        this.catDescription = catDescription;
+    }
+
+    @Override
+    public String toString() {
+        return "Category [catId=" + catId + ", catDescription=" + catDescription + "]";
+    }
 }

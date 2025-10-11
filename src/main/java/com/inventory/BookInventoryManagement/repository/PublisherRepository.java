@@ -3,17 +3,18 @@ package com.inventory.BookInventoryManagement.repository;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import com.inventory.BookInventoryManagement.entity.Publisher;
 
-public interface PublisherRepository extends JpaRepository<Publisher, Integer>{
+@Repository
+public interface PublisherRepository extends JpaRepository<Publisher, Long> {
 
-	Publisher getByPublisherId(Integer publisherId);
+    List<Publisher> findByNameIgnoreCase(String name);
 
-	Publisher getByName(String name);
+    List<Publisher> findByCityIgnoreCase(String city);
 
-	List<Publisher> getByCity(String city);
+    List<Publisher> findByStateCodeIgnoreCase(String stateCode);
 
-	List<Publisher> getByStateCode(String stateCode);
-
+	boolean existsByNameAndCityAndStateCode(String name, String city, String stateCode);
 }

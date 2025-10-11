@@ -1,3 +1,4 @@
+
 package com.inventory.BookInventoryManagement.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,18 +21,26 @@ public class PurchaseLogController {
 	@Autowired
 	private PurchaseLogService purchaseLogService;
 	
+	//2
 	@GetMapping("{userId}")
 	public ResponseEntity<PurchaseLog> getLogByUserId(@PathVariable Integer userId){
 		return ResponseEntity.ok(purchaseLogService.getLogByUserId(userId));
 	}
 	
+	//1
 	@PostMapping("/post")
-	public ResponseEntity<PurchaseLog> addLog(@RequestBody PurchaseLog purchaseLog){
-		return ResponseEntity.ok(purchaseLogService.addLog(purchaseLog));
+	public ResponseEntity<String> addLog(@RequestBody PurchaseLog purchaseLog) {
+	    purchaseLogService.addLog(purchaseLog);
+	    return ResponseEntity.ok("Purchase Log added successfully");
 	}
 	
+	//3
 	@PutMapping("/update/inventoryid/{userId}")
 	public ResponseEntity<PurchaseLog> updateInventoryId(@PathVariable Integer userId, @RequestBody Integer inventoryId){
 		return ResponseEntity.ok(purchaseLogService.updateInventoryIdByUserId(userId, inventoryId));
 	}
 }
+
+
+//1 out put message 
+

@@ -1,5 +1,9 @@
 package com.inventory.BookInventoryManagement.controller;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,28 +20,43 @@ import com.inventory.BookInventoryManagement.service.ReviewerService;
 @RestController
 @RequestMapping("/api/reviewer")
 public class ReviewerController {
-	
-	@Autowired
-	private ReviewerService reviewerService;
-	
-	
-	@GetMapping("/{reviewerId}")
-	public ResponseEntity<Reviewer> getReviewerById(@PathVariable Integer reviewerId){
-		return ResponseEntity.ok(reviewerService.getReviewerById(reviewerId));
-	}
-	
-	@PostMapping("/post")
-	public ResponseEntity<Reviewer> addReviewer(@RequestBody Reviewer reviewer){
-		return ResponseEntity.ok(reviewerService.addReviewer(reviewer));
-	}
-	
-	@PutMapping("/update/name/{reviewerId}")
-	public ResponseEntity<Reviewer> updateNameById(@PathVariable Integer reviewerId, @RequestBody String name){
-		return ResponseEntity.ok(reviewerService.updateReviewerNameById(reviewerId, name));
-	}
-	
-	@PutMapping("/update/employedBy/{reviewerId}")
-	public ResponseEntity<Reviewer> updateEmployementById(@PathVariable Integer reviewerId, @RequestBody String employedBy){
-		return ResponseEntity.ok(reviewerService.updateReviewerEmployementById(reviewerId, employedBy));
-	}
+
+    @Autowired
+    private ReviewerService reviewerService;
+
+    @PostMapping("/post")
+    public ResponseEntity<Map<String, String>> addReviewer(@RequestBody Reviewer reviewer) {
+        boolean isAdded = reviewerService.saveReviewerIfNotExists(reviewer); // Update service method
+
+        Map<String, String> response = new HashMap<>();
+        if (isAdded) {
+            response.put("code", "POSTSUCCESS");
+            response.put("message", "Reviewer added successfully");
+            return ResponseEntity.ok(response);
+        } else {
+            response.put("code", "ADDFAILS");
+            response.put("message", "Reviewer already exist");
+            return ResponseEntity.status(409).body(response);
+        }
+    }
+
+    @GetMapping("/{reviewerId}")
+    public ResponseEntity<Reviewer> getReviewerById(@PathVariable Long reviewerId) {
+        return ResponseEntity.ok(reviewerService.getById(reviewerId));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Reviewer>> getAllReviewers() {
+        return ResponseEntity.ok(reviewerService.getAll());
+    }
+
+    @PutMapping("/update/name/{reviewerId}")
+    public ResponseEntity<Reviewer> updateReviewerName(@PathVariable Long reviewerId, @RequestBody String name) {
+        return ResponseEntity.ok(reviewerService.updateName(reviewerId, name));
+    }
+
+    @PutMapping("/update/employedby/{reviewerId}")
+    public ResponseEntity<Reviewer> updateReviewerEmployedBy(@PathVariable Long reviewerId, @RequestBody String employedBy) {
+        return ResponseEntity.ok(reviewerService.updateEmployedBy(reviewerId, employedBy));
+    }
 }

@@ -1,50 +1,58 @@
 package com.inventory.BookInventoryManagement.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
-@Table(name="permrole")
-public class PermRole {
-	@Id
-	@Column(name="roleNumber")
-	private Integer roleNumber;
-	
-	@Column(name="permRole", length=30)
-	private String permRole;
+@Table(name = "permrole")
+public class Permrole {
 
-	public PermRole() {
-		super();
-	}
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	public PermRole(Integer roleNumber, String permRole) {
-		super();
-		this.roleNumber = roleNumber;
-		this.permRole = permRole;
-	}
+    @Column(nullable = false, unique = true)
+    private String roleName;
 
-	public Integer getRoleNumber() {
-		return roleNumber;
-	}
+    private String description;
 
-	public void setRoleNumber(Integer roleNumber) {
-		this.roleNumber = roleNumber;
-	}
+    // Default constructor
+    public Permrole() {}
 
-	public String getPermRole() {
-		return permRole;
-	}
+    // Parameterized constructor
+    public Permrole(Long id, String roleName, String description) {
+        this.id = id;
+        this.roleName = roleName;
+        this.description = description;
+    }
 
-	public void setPermRole(String permRole) {
-		this.permRole = permRole;
-	}
+    // Getters and Setters
+    public Long getId() {
+        return id;
+    }
 
-	@Override
-	public String toString() {
-		return "PermRole [roleNumber=" + roleNumber + ", permRole=" + permRole + "]";
-	}
-	
-	
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getRoleName() {
+        return roleName;
+    }
+
+    public void setRoleName(String roleName) {
+        this.roleName = roleName;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    // toString method
+    @Override
+    public String toString() {
+        return "Permrole [id=" + id + ", roleName=" + roleName + ", description=" + description + "]";
+    }
 }

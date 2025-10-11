@@ -1,9 +1,13 @@
 package com.inventory.BookInventoryManagement.service;
 
-import com.inventory.BookInventoryManagement.entity.PermRole;
+import java.util.List;
 
-public interface PermRoleService {
-	PermRole addPermRole(PermRole permRole);
-	PermRole getPermRoleById(Integer roleNumber);
-	PermRole updatePermRoleById(Integer roleNumber, String permRole);
+import com.inventory.BookInventoryManagement.entity.Permrole;
+
+public interface PermroleService {
+    List<Permrole> getAllPermroles();
+    Permrole getPermroleById(Long id);
+    Permrole addPermrole(Permrole permrole);
+    Permrole updatePermrole(Long id, Permrole updatedPermrole);
+    Permrole getPermroleByRoleName(String roleName);
 }
