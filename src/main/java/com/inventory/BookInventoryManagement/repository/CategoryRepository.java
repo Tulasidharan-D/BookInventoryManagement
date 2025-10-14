@@ -8,4 +8,5 @@ import com.inventory.BookInventoryManagement.entity.Category;
 @Repository
 public interface CategoryRepository extends JpaRepository<Category, Integer> {
     // You can add custom query methods if needed
+	Category getByCatId(Integer catId);
 }

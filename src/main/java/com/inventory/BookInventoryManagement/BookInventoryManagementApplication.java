@@ -9,5 +9,4 @@ public class BookInventoryManagementApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(BookInventoryManagementApplication.class, args);
 	}
-
 }

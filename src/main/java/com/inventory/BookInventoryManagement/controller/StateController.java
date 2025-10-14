@@ -40,7 +40,7 @@ public class StateController {
     }
 
     // GET: Get state by ID
-    @GetMapping("/update/name/{stateId}")
+    @GetMapping("/{stateId}")
     public ResponseEntity<?> getStateById(@PathVariable Long stateId) {
         State state = stateService.getStateById(stateId);
         if (state != null) {
@@ -51,7 +51,7 @@ public class StateController {
     }
 
     // PUT: Update state name by ID
-    @PutMapping("/{stateId}")
+    @PutMapping("/update/name/{stateId}")
     public ResponseEntity<?> updateStateName(@PathVariable Long stateId, @RequestBody State updatedState) {
         State state = stateService.updateStateName(stateId, updatedState.getStateName());
         if (state != null) {

@@ -34,6 +34,7 @@ public class ShoppingCartController {
     public ResponseEntity<List<ShoppingCart>> getCartByUserId(@PathVariable Integer userId) {
         return ResponseEntity.ok(shoppingCartService.getCartByUserId(userId));
     }
+    
  
     // PUT: Update ISBN for a given userId
     @PutMapping("/update/isbn/{userId}")

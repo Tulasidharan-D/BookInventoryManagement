@@ -11,5 +11,6 @@ public interface ShoppingCartService {
  
     List<ShoppingCart> getCartByUserId(Integer userId); // GET /api/shoppingcart/{userId}
  
-    ShoppingCart updateIsbnByUserId(Integer userId, String newIsbn); // PUT /api/shoppingcart/update/isbn/{userId}
+    ShoppingCart updateIsbnByUserId(Integer userId, String newIsbn);// PUT /api/shoppingcart/update/isbn/{userId}
+    
 }

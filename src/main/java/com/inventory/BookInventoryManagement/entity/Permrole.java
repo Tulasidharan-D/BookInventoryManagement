@@ -6,26 +6,28 @@ import jakarta.persistence.*;
 @Table(name = "permrole")
 public class Permrole {
 
-    @Id
+	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "RoleID") // Make sure this column is the primary key
     private Long id;
 
-    @Column(nullable = false, unique = true)
+    @Column(name = "RoleName", nullable = false, unique = true, length = 50)
     private String roleName;
 
+    @Column(name = "Description", length = 255)
     private String description;
 
-    // Default constructor
+
+   
     public Permrole() {}
 
-    // Parameterized constructor
+   
     public Permrole(Long id, String roleName, String description) {
         this.id = id;
         this.roleName = roleName;
         this.description = description;
     }
 
-    // Getters and Setters
     public Long getId() {
         return id;
     }
@@ -50,7 +52,7 @@ public class Permrole {
         this.description = description;
     }
 
-    // toString method
+   
     @Override
     public String toString() {
         return "Permrole [id=" + id + ", roleName=" + roleName + ", description=" + description + "]";

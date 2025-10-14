@@ -7,14 +7,13 @@ import jakarta.persistence.*;
 public class Reviewer {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ReviewerID")
+    @Column(name = "reviewerID")
     private Long reviewerId;
 
     @Column(name = "Name", length = 20, nullable = false)
     private String name;
 
-    @Column(name = "EmployedBy", length = 30)
+    @Column(name = "employedBy", length = 30)
     private String employedBy;
 
     public Reviewer() {}
