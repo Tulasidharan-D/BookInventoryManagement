@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.inventory.BookInventoryManagement.entity.Author;
+import com.inventory.BookInventoryManagement.exception.AuthorNotFoundException;
 import com.inventory.BookInventoryManagement.repository.AuthorRepository;
 import com.inventory.BookInventoryManagement.service.AuthorService;
 
@@ -37,7 +38,7 @@ public class AuthorServiceImpl implements AuthorService {
     @Override
     public Author getAuthorById(Long authorId) {
         return authorRepository.findById(authorId)
-                .orElseThrow(() -> new RuntimeException("Author not found with ID: " + authorId));
+                .orElseThrow(() -> new AuthorNotFoundException("Author not found with ID: " + authorId));
     }
 
     @Override

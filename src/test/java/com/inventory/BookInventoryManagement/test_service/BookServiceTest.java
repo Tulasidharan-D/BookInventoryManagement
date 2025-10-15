@@ -23,6 +23,24 @@ public class BookServiceTest {
 		assertEquals("Nice Story", result.getDescription());
 	}
 	
+	
+//	@Test
+//	void testBookGettersAndSetters()
+//	{	
+//		Book book=new Book();
+//	 
+//	   book.setTitle("Books");
+//	   book.setDescription("Nice story");
+//	  
+//	   assertEquals("Books",book.getTitle());
+//	   assertEquals("NiceStory",book.getDescription());
+//	}
+//	@Test
+//	void testBookConstructor() {
+//		Book book=new Book(2L,"Sherlock","Detective",4,"1",2);
+//		assertAll(
+//				()->asser
+//	}
 	@Test
 	void testGetBookByIsbn() {
 		Book book = new Book("123","Sherlock","Detective",4,"1",2);
